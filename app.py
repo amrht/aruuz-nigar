@@ -13,6 +13,7 @@ from pathlib import Path
 import sys
 from flask import Flask, jsonify, render_template, request, send_from_directory
 
+from web import rate_limit
 from web.api import get_api_handlers, is_valid_keyword
 from aruuz.models import Lines
 from aruuz.rhyme.kafiya_dict import KafiyaDict
@@ -48,6 +49,8 @@ app = Flask(
 )
 app.config['SECRET_KEY'] = 'dev-key-for-testing'
 app.config['JSON_AS_ASCII'] = False  # Important for Urdu JSON
+
+rate_limit.install(app)
 
 API_HANDLERS = get_api_handlers()
 _KAFIYA_DICT: KafiyaDict | None = None
